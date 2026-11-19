@@ -31,7 +31,7 @@ const formatDate = (date: Date) => {
 <Layout title={`${title} — kanghadad.com`} description={description} currentActive="informatika">
   <div class="container">
     <!-- Determine layout based on ToC visibility -->
-    <div class={showToC ? "main-layout" : "article-container"}>
+    <div class={showToC ? "main-layout article-layout" : "article-container"}>
       <!-- Main Content Area -->
       <div class="content-area">
         <article class="article-header">
@@ -47,14 +47,21 @@ const formatDate = (date: Date) => {
           <hr style="border: 0; border-top: 1px solid var(--border);" />
         </article>
 
+        <!-- Collapsible Table of Contents for Mobile Screens -->
+        {showToC && (
+          <div class="mobile-toc-box">
+            <TableOfContents headings={headings} isMobile={true} />
+          </div>
+        )}
+
         <div class="article-body">
           <Content />
         </div>
       </div>
 
-      <!-- Sticky ToC Sidebar -->
+      <!-- Sticky ToC Sidebar (Desktop View) -->
       {showToC && (
-        <aside class="sidebar-area" style="position: relative;">
+        <aside class="sidebar-area desktop-toc-sidebar" style="position: relative;">
           <TableOfContents headings={headings} />
         </aside>
       )}

@@ -72,15 +72,28 @@ const { title, description = 'Portofolio, Materi Informatika, Risalah Dakwah, da
             <span class="logo-subtitle">Pendidik Informatika & Catatan Pemikiran</span>
           </a>
           <div class="nav-right">
-            <nav class="nav-links">
+            <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
               <a href="/" class={currentActive === 'home' ? 'active' : ''}>Beranda</a>
               <a href="/informatika" class={currentActive === 'informatika' ? 'active' : ''}>Informatika</a>
               <a href="/risalah" class={currentActive === 'risalah' ? 'active' : ''}>Risalah Dakwah</a>
               <a href="/tutorial" class={currentActive === 'tutorial' ? 'active' : ''}>Tutorial</a>
             </nav>
-            <button class="theme-toggle" id="themeBtn" aria-label="Toggle Theme">
-              <span id="themeEmoji">🌙</span> <span id="themeLabel">Dark</span>
-            </button>
+            <div class="nav-actions">
+              <button class="theme-toggle" id="themeBtn" aria-label="Toggle Theme">
+                <span id="themeEmoji">🌙</span> <span id="themeLabel">Dark</span>
+              </button>
+              <button 
+                class="mobile-menu-btn" 
+                id="mobileMenuBtn" 
+                aria-label="Buka Menu Navigasi" 
+                aria-expanded="false" 
+                aria-controls="navLinks"
+              >
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -95,11 +108,11 @@ const { title, description = 'Portofolio, Materi Informatika, Risalah Dakwah, da
     <footer>
       <div class="container">
         <div class="footer-grid">
-          <div>
+          <div class="footer-brand-col">
             <div class="footer-brand">kanghadad<span>.com</span></div>
             <p style="font-size: 0.85rem; color: var(--text-muted);">Pusat materi Informatika, risalah dakwah, dan kumpulan tutorial.</p>
           </div>
-          <div style="text-align: right; font-size: 0.85rem; color: var(--text-muted);">
+          <div class="footer-info">
             MAN 2 Cianjur (MAN Plus Keterampilan)<br>
             Cianjur, Jawa Barat
           </div>
@@ -110,7 +123,7 @@ const { title, description = 'Portofolio, Materi Informatika, Risalah Dakwah, da
       </div>
     </footer>
 
-    <!-- Theme Toggle logic script -->
+    <!-- Scripts: Theme Toggle & Responsive Navigation -->
     <script>
       const themeBtn = document.getElementById('themeBtn');
       const themeEmoji = document.getElementById('themeEmoji');
@@ -131,7 +144,7 @@ const { title, description = 'Portofolio, Materi Informatika, Risalah Dakwah, da
       const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
       updateToggleButton(initialTheme);
 
-      // Click handler
+      // Click handler for theme toggle
       themeBtn?.addEventListener('click', () => {
         const currentTheme = document.documentElement.getAttribute('data-theme');
         const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -140,6 +153,44 @@ const { title, description = 'Portofolio, Materi Informatika, Risalah Dakwah, da
         localStorage.setItem('theme', nextTheme);
         updateToggleButton(nextTheme);
       });
+
+      // Mobile Menu Toggle logic
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+
+      if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          navLinks.classList.toggle('is-open');
+        });
+
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            navLinks.classList.remove('is-open');
+          });
+        });
+
+        // Close on click outside
+        document.addEventListener('click', (e) => {
+          const target = e.target as HTMLElement;
+          if (!mobileMenuBtn.contains(target) && !navLinks.contains(target)) {
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            navLinks.classList.remove('is-open');
+          }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            navLinks.classList.remove('is-open');
+            mobileMenuBtn.focus();
+          }
+        });
+      }
     </script>
   </body>
 </html>

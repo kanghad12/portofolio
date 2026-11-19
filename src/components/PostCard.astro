@@ -52,14 +52,16 @@ const getCollectionName = () => {
   <p class="card-excerpt">{description}</p>
   
   <div class="card-footer">
-    <span>📅 {formatDate(pubDate)}</span>
-    {duration && <span>• ⏱️ {duration} min baca</span>}
+    <div class="card-meta-left">
+      <span>📅 {formatDate(pubDate)}</span>
+      {duration && <span>• ⏱️ {duration} min baca</span>}
+    </div>
     {tags.length > 0 && (
-      <span style="margin-left: auto; display: flex; gap: 8px;">
+      <div class="card-meta-tags">
         {tags.map((tag) => (
-          <span style="color: var(--accent-orange);">#{tag}</span>
+          <span class="card-tag-item">#{tag}</span>
         ))}
-      </span>
+      </div>
     )}
   </div>
 </article>

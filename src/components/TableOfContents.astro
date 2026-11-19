@@ -7,9 +7,10 @@ interface Heading {
 
 interface Props {
   headings: Heading[];
+  isMobile?: boolean;
 }
 
-const { headings } = Astro.props;
+const { headings, isMobile = false } = Astro.props;
 
 // Only display H2 and H3 headings
 const filteredHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
@@ -19,24 +20,60 @@ if (filteredHeadings.length === 0) {
 }
 ---
 
-<div class="toc-wrapper">
-  <h3 class="toc-title">Daftar Isi</h3>
-  <nav aria-label="Table of Contents">
-    <ul class="toc-list">
-      {filteredHeadings.map((heading) => (
-        <li 
-          class={`toc-item depth-${heading.depth}`}
-          data-slug={heading.slug}
-          style={{ paddingLeft: heading.depth === 3 ? '28px' : '16px' }}
-        >
-          <a href={`#${heading.slug}`}>{heading.text}</a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-</div>
+{isMobile ? (
+  <details class="mobile-toc-details">
+    <summary class="mobile-toc-summary">
+      <div class="mobile-toc-summary-left">
+        <span class="mobile-toc-icon">📑</span>
+        <span class="mobile-toc-title">Daftar Isi Artikel</span>
+        <span class="mobile-toc-badge">{filteredHeadings.length} Bagian</span>
+      </div>
+      <span class="mobile-toc-arrow">▼</span>
+    </summary>
+    <nav aria-label="Daftar Isi Cepat Mobile" class="mobile-toc-nav">
+      <ul class="toc-list">
+        {filteredHeadings.map((heading) => (
+          <li 
+            class={`toc-item depth-${heading.depth}`}
+            data-slug={heading.slug}
+            style={{ paddingLeft: heading.depth === 3 ? '24px' : '14px' }}
+          >
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+) : (
+  <div class="toc-wrapper">
+    <h3 class="toc-title">Daftar Isi</h3>
+    <nav aria-label="Table of Contents">
+      <ul class="toc-list">
+        {filteredHeadings.map((heading) => (
+          <li 
+            class={`toc-item depth-${heading.depth}`}
+            data-slug={heading.slug}
+            style={{ paddingLeft: heading.depth === 3 ? '28px' : '16px' }}
+          >
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+)}
 
 <script>
+  // Close mobile ToC accordion when a link is clicked
+  document.querySelectorAll('.mobile-toc-nav a').forEach((link) => {
+    link.addEventListener('click', () => {
+      const details = link.closest('details');
+      if (details) {
+        details.removeAttribute('open');
+      }
+    });
+  });
+
   // ScrollSpy logic to highlight the active header in the ToC
   const observerOptions = {
     root: null,
@@ -55,11 +92,11 @@ if (filteredHeadings.length === 0) {
           item.classList.remove('active');
         });
 
-        // Add active class to the corresponding menu item
-        const activeItem = document.querySelector(`.toc-item[data-slug="${id}"]`);
-        if (activeItem) {
+        // Add active class to corresponding menu items (both desktop and mobile)
+        const activeItems = document.querySelectorAll(`.toc-item[data-slug="${id}"]`);
+        activeItems.forEach((activeItem) => {
           activeItem.classList.add('active');
-        }
+        });
       }
     });
   }, observerOptions);

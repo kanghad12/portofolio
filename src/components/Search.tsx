@@ -163,14 +163,16 @@ export default function Search({ items }: Props) {
               <p className="card-excerpt">{item.description}</p>
               
               <div className="card-footer">
-                <span>📅 {formatDate(item.pubDate)}</span>
-                {item.duration && <span>• ⏱️ {item.duration} min baca</span>}
+                <div className="card-meta-left">
+                  <span>📅 {formatDate(item.pubDate)}</span>
+                  {item.duration && <span>• ⏱️ {item.duration} min baca</span>}
+                </div>
                 {item.tags.length > 0 && (
-                  <span style={{ marginLeft: 'auto', display: 'flex', gap: '8px' }}>
+                  <div className="card-meta-tags">
                     {item.tags.map(t => (
-                      <span key={t} style={{ color: 'var(--accent-orange)' }}>#{t}</span>
+                      <span key={t} className="card-tag-item">#{t}</span>
                     ))}
-                  </span>
+                  </div>
                 )}
               </div>
             </article>

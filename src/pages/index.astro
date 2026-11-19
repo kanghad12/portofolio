@@ -123,10 +123,12 @@ const formatDate = (date: Date) => {
                 </a>
               </h3>
               <p class="card-excerpt" style="font-size: 1rem; line-height: 1.6; margin-bottom: 20px; color: var(--text-muted);">{featuredPost.data.description}</p>
-              <div class="card-footer" style="align-items: center; border-top: 1px solid var(--border); padding-top: 16px;">
-                <span>📅 {formatDate(featuredPost.data.pubDate)}</span>
-                {featuredPost.data.duration && <span>• ⏱️ {featuredPost.data.duration} min baca</span>}
-                <a href={`/${featuredPost.collection}/${featuredPost.id}`} style="margin-left: auto; text-decoration: none; color: var(--accent-orange); font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 4px;">
+              <div class="card-footer" style="border-top: 1px solid var(--border); padding-top: 16px;">
+                <div class="card-meta-left">
+                  <span>📅 {formatDate(featuredPost.data.pubDate)}</span>
+                  {featuredPost.data.duration && <span>• ⏱️ {featuredPost.data.duration} min baca</span>}
+                </div>
+                <a href={`/${featuredPost.collection}/${featuredPost.id}`} style="margin-left: auto; text-decoration: none; color: var(--accent-orange); font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 4px; padding: 4px 0;">
                   Baca Selengkapnya →
                 </a>
               </div>
